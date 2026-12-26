@@ -1,0 +1,40 @@
+LOCAL AI AGENT - GIT UPLOAD PROMPT (BSII Colab 6 parts pack)
+==============================================================
+GIT_REPO_LINK: __FILL_HERE_BEFORE_GIVING_TO_AGENT__
+
+Tumi ekjon local coding agent. Tomar kaj: niche dewa file gulo GitHub repo te
+upload kora. Kono code change korbe na, sudhu file upload + commit.
+
+1) Repo: upore GIT_REPO_LINK jaygay je link ta dewa hobe, sei GitHub repo tei kaj hobe.
+   - Repo na thakle oi naam e notun public repo banao (description: BSII-DTA Colab runs).
+   - main branch e push koro.
+
+2) Upload korar file (ei zip pack theke, path shoho):
+   - notebooks/run_colab_part1_of6.ipynb
+   - notebooks/run_colab_part2_of6.ipynb
+   - notebooks/run_colab_part3_of6.ipynb
+   - notebooks/run_colab_part4_of6.ipynb
+   - notebooks/run_colab_part5_of6.ipynb
+   - notebooks/run_colab_part6_of6.ipynb
+   - src/ (full folder: __init__ gulo shoho shob .py)
+   - scripts/merge_colab_parts.py
+   - scripts/build_colab_6parts.py
+   - README_COLAB6.txt
+   - parts6_list.csv
+   - LOCAL_AGENT_GIT_UPLOAD_PROMPT_BN.txt (ei file ta)
+
+3) Pack zip file er naam: bsii_colab_parts6_pack.zip
+   Zip er vitore thik ei path gulo ache, unzip kore same structure e repo root e bosao.
+   Onno kono file upload korbe na (bisesh kore boro data/zip file na).
+
+4) Commit message: "Add BSII Colab 6-part notebooks for remaining 229 runs"
+
+5) Push er por verify koro:
+   - GitHub API ba web e prottek notebook file er blob/page khule dekho upload hoyeche kina
+   - Kono file 0 byte ba corrupt hole abar upload koro
+   - Sheshe commit hash ar repo link report koro
+
+6) Kichui bujhle na hole / permission lagle thamiye user ke janiye dao,
+   nijer theke onno repo/file change korbe na.
+
+Dhonnobad.
