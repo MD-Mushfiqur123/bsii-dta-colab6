@@ -11,6 +11,7 @@ Validated exactly against reports/step5/missing_runs.csv (229 keys total).
 """
 import csv
 import json
+import sys
 import textwrap
 from collections import Counter
 from itertools import product
@@ -20,12 +21,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "notebooks" / "run_colab_batch1_50.ipynb"
 DST_DIR = ROOT / "notebooks"
 MISSING = ROOT / "reports" / "step5" / "missing_runs.csv"
-PARTS_LIST = ROOT / "reports" / "step5" / "parts6_list.csv"
+NPARTS = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+PARTS_LIST = ROOT / "reports" / "step5" / f"parts{NPARTS}_list.csv"
 
 REGIMES = ["warm", "cold_drug", "cold_protein", "cold_both"]
 METHODS = ["protein_only", "ligand_only", "additive", "erm", "irm", "vrex", "bsii_nohsic", "bsii"]
 SEEDS = [42, 1234, 7]
-SIZES = [39, 38, 38, 38, 38, 38]
+SIZES = [229 // NPARTS + (1 if i < 229 % NPARTS else 0) for i in range(NPARTS)]
 
 
 def priority_runs() -> list[dict]:
@@ -74,7 +76,7 @@ def _subsample(recs, name, cap=20000):
     return recs
 
 def _bindingdb_direct():
-    # PRIMARY locked for all 6 parts (deterministic): HF mirror processed BindingDB Kd
+    # PRIMARY locked for all parts (deterministic): HF mirror processed BindingDB Kd
     try:
         _f = download_with_retry("https://huggingface.co/datasets/amirhallaji/bindingdb_kd/resolve/main/bindingdb_kd.csv", CACHE / "bindingdb_kd_hf.csv")
         recs = load_bindingdb_csv(_f)
@@ -185,7 +187,7 @@ def main() -> None:
     bounds = [0]
     for s in SIZES:
         bounds.append(bounds[-1] + s)
-    slices = [priority[bounds[i]:bounds[i + 1]] for i in range(6)]
+    slices = [priority[bounds[i]:bounds[i + 1]] for i in range(NPARTS)]
 
     with PARTS_LIST.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["part", "dataset", "regime", "method", "seed", "group"])
@@ -203,7 +205,7 @@ def main() -> None:
         breakdown = ", ".join(f"{k}:{v}" for k, v in sorted(Counter(r["dataset"] for r in part).items()))
         groups = ", ".join(f"{k}:{v}" for k, v in sorted(Counter(r["group"] for r in part).items()))
 
-        title = f"""# BSII-DTA - Colab Part {idx} of 6 ({len(part)} runs)
+        title = f"""# BSII-DTA - Colab Part {idx} of {NPARTS} ({len(part)} runs)
 
 **Slice:** priority runs {bounds[idx - 1] + 1}-{bounds[idx]} of the remaining 229.
 **This part:** {len(part)} runs - {breakdown} ({groups}).
@@ -218,7 +220,7 @@ results.csv in `bsii_results/results.csv` after every run - download as backup.
 """
         nb["cells"][0] = {"cell_type": "markdown", "id": "intro", "metadata": {},
                           "source": title.splitlines(keepends=True)}
-        notes = f"""## Part {idx} of 6 notes
+        notes = f"""## Part {idx} of {NPARTS} notes
 
 - Runs {bounds[idx - 1] + 1}-{bounds[idx]} of priority-229 (see parts6_list.csv).
 - This part: {breakdown}; groups {groups}.
@@ -235,11 +237,11 @@ results.csv in `bsii_results/results.csv` after every run - download as backup.
                 d=r["dataset"], r=r["regime"], m=r["method"], s=r["seed"], g=r["group"])
             for r in part)
         code = patch(code, "runs = runs[:50]  # Colab batch 1: first 50 priority runs",
-                     f"runs = [\n        {items},\n    ]  # Colab part {idx} of 6: priority slice", "embed runs")
+                     f"runs = [\n        {items},\n    ]  # Colab part {idx} of {NPARTS}: priority slice", "embed runs")
         code = patch(code, "assert len(runs) == 50, len(runs)",
                      f"assert len(runs) == {len(part)}, len(runs)", "assert size")
         code = patch(code, 'print("colab batch1 runs:", len(runs))',
-                     f'print("colab part {idx}/6 runs:", len(runs))', "print label")
+                     f'print("colab part {idx}/{NPARTS} runs:", len(runs))', "print label")
         nb["cells"][2]["source"] = code.splitlines(keepends=True)
 
         # cell 3: direct loaders, only needed datasets
@@ -266,11 +268,11 @@ results.csv in `bsii_results/results.csv` after every run - download as backup.
         exec("".join(nb["cells"][2]["source"]), ns)
         assert ns["runs"] == part, f"part {idx} runs mismatch"
 
-        dst = DST_DIR / f"run_colab_part{idx}_of6.ipynb"
+        dst = DST_DIR / f"run_colab_part{idx}_of{NPARTS}.ipynb"
         dst.write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"part {idx}: {len(part)} runs [{breakdown}] groups[{groups}] datasets={datasets} -> {dst.name} ({dst.stat().st_size} B)")
 
-    print("VALIDATION PASS: 6 parts partition the 229 priority runs exactly")
+    print(f"VALIDATION PASS: {NPARTS} parts partition the 229 priority runs exactly")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+LOCAL AI AGENT - GIT ALL UPLOAD PROMPT (BSII final pack)
+==========================================================
+GIT_REPO_LINK: __FILL_HERE_BEFORE_GIVING_TO_AGENT__
+
+Tumi local coding agent. Tomar kaj: niche dewa zip pack er file gulo GitHub repo te upload kora.
+Kono code lekha/edit korbe na, sudhu file bosiye commit/push korbe.
+
+1) Repo: upore GIT_REPO_LINK e je link dewa hobe sei repo tei kaj koro.
+   - Existing repo hole main branch e push koro, purono file delete korbe na.
+   - Notun repo lagle public repo banao (name: bsii-dta-colab-all).
+2) Pack zip: bsii_colab_ALL_final_pack.zip
+   Zip unzip kore vitore thaka structure onujayi repo root e bosao:
+   - notebooks/ (6-part, 12-part, batch1, runs100 shob notebook)
+   - src/ (full folder)
+   - scripts/ (merge + builder gulo)
+   - tests/test_fixes.py
+   - parts12_list.csv, parts6_list.csv, day_plan_30.csv
+   - TIME_PLAN.txt, README_FINAL_COLAB.txt, README_COLAB12.txt, README_COLAB6.txt, README_RUNS100.txt
+   - ei prompt file ta (LOCAL_AGENT_GIT_ALL_PROMPT.txt)
+   Boro data file / onno zip upload korbe na.
+3) Commit message: "BSII final Colab pack: 6/12-part notebooks, day plan and merge script"
+4) Push er por verify koro: GitHub e files dekha jachche kina (notebook gulo 0 byte na).
+   Sheshe commit hash + repo link report koro.
+5) Permission/complication hole thamiye user ke janiye dao.

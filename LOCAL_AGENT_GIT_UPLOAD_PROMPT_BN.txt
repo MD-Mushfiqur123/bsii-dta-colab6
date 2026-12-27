@@ -1,6 +1,6 @@
 LOCAL AI AGENT - GIT UPLOAD PROMPT (BSII Colab 6 parts pack)
 ==============================================================
-GIT_REPO_LINK: __FILL_HERE_BEFORE_GIVING_TO_AGENT__
+GIT_REPO_LINK: https://github.com/MD-Mushfiqur123/bsii-dta-colab6 (commit 7c3786f50a4db219be685963afa18830c0451756)
 
 Tumi ekjon local coding agent. Tomar kaj: niche dewa file gulo GitHub repo te
 upload kora. Kono code change korbe na, sudhu file upload + commit.
